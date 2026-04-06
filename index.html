@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محمد العربي | خبير التجارة الإلكترونية والتسويق الرقمي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    /* PRIMARY COLORS */
+    --black: #0B0B0B;
+    --white: #FFFFFF;
+    
+    /* GRAYS */
+    --gray-light: #F7F7F7;
+    --gray-mid: #E5E5E5;
+    --gray-text: #6B6B6B;
+    
+    /* ACCENT COLORS */
+    --accent-main: #6C3DE0;
+    --accent-secondary: #8B5CF6;
+    
+    /* CTA COLORS */
+    --cta: #F5C400;
+    --cta-hover: #E0B200;
+    
+    /* WHATSAPP */
+    --wa-green: #25D366;
+    --wa-green-dark: #1fba58;
+    
+    /* GRADIENTS */
+    --gradient-primary: linear-gradient(135deg, #6C3DE0, #8B5CF6);
+    --gradient-dark: linear-gradient(135deg, #0B0B0B, #1A1A1A);
+    
+    /* TYPOGRAPHY & SPACING */
+    --font: 'IBM Plex Sans Arabic', sans-serif;
+    --radius: 14px;
+    --shadow: 0 4px 40px rgba(0,0,0,0.10);
+    --shadow-card: 0 2px 24px rgba(0,0,0,0.07);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--white);
+    color: var(--black);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--gray-light); }
+  ::-webkit-scrollbar-thumb { background: var(--accent-main); border-radius: 3px; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; right: 0; left: 0; z-index: 100;
+    height: 64px;
+    background: rgba(11,11,11,0.85);
+    backdrop-filter: saturate(180%) blur(20px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 clamp(20px, 5vw, 80px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .nav-logo {
+    font-size: 18px; font-weight: 700; color: #fff;
+    text-decoration: none; letter-spacing: -0.3px;
+  }
+  .nav-logo span { background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 14px; font-weight: 400; transition: color 0.2s; }
+  .nav-links a:hover { color: #fff; }
+  .nav-cta {
+    background: var(--cta); color: var(--black); font-weight: 700;
+    padding: 9px 22px; border-radius: 100px; font-size: 14px;
+    text-decoration: none; transition: background 0.2s, transform 0.1s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { background: var(--cta-hover); transform: scale(1.02); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { width: 24px; height: 2px; background: #fff; border-radius: 2px; transition: all 0.3s; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    background: var(--black);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 120px clamp(20px, 5vw, 80px) 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-glow {
+    position: absolute; width: 600px; height: 600px;
+    border-radius: 50%; filter: blur(120px); opacity: 0.2;
+    pointer-events: none;
+  }
+  .hero-glow-1 { background: var(--accent-main); top: -100px; right: -100px; }
+  .hero-glow-2 { background: var(--accent-secondary); bottom: -100px; left: -100px; }
+  .hero-content { position: relative; max-width: 860px; margin: 0 auto; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(108,61,224,0.18); border: 1px solid rgba(108,61,224,0.35);
+    color: #C4A8FF; padding: 6px 18px; border-radius: 100px;
+    font-size: 13px; font-weight: 500; margin-bottom: 32px;
+    animation: fadeDown 0.6s ease both;
+  }
+  .hero-badge::before { content: '●'; font-size: 8px; color: #7C5CEF; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-16px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+  .hero-h1 {
+    font-size: clamp(38px, 6.5vw, 72px);
+    font-weight: 700; color: #fff; line-height: 1.12;
+    letter-spacing: -0.5px; margin-bottom: 12px;
+    animation: fadeUp 0.7s 0.15s ease both;
+  }
+  .hero-h1 .highlight {
+    background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: clamp(16px, 2.2vw, 22px); color: rgba(255,255,255,0.55);
+    font-weight: 400; margin-bottom: 48px; line-height: 1.6;
+    animation: fadeUp 0.7s 0.28s ease both;
+  }
+  .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; animation: fadeUp 0.7s 0.4s ease both; }
+  .btn-primary {
+    background: var(--cta); color: var(--black); font-weight: 700;
+    padding: 16px 36px; border-radius: 100px; font-size: 16px;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 0 0 0 rgba(245,196,0,0);
+  }
+  .btn-primary:hover { background: var(--cta-hover); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(245,196,0,0.3); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.07); color: #fff;
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 16px 36px; border-radius: 100px; font-size: 16px;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.12); transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; gap: clamp(24px, 5vw, 64px); justify-content: center;
+    margin-top: 72px; animation: fadeUp 0.7s 0.55s ease both;
+    border-top: 1px solid rgba(255,255,255,0.08); padding-top: 48px;
+  }
+  .stat-item { text-align: center; }
+  .stat-num { font-size: clamp(28px, 4vw, 42px); font-weight: 700; color: #fff; line-height: 1; }
+  .stat-num span { background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .stat-label { font-size: 13px; color: rgba(255,255,255,0.45); margin-top: 6px; }
+
+  /* ─── PROBLEM STRIP ─── */
+  #problem {
+    background: var(--gray-light);
+    padding: clamp(60px, 8vw, 100px) clamp(20px, 5vw, 80px);
+    text-align: center;
+  }
+  .problem-label { font-size: 12px; font-weight: 600; letter-spacing: 2px; color: var(--accent-main); text-transform: uppercase; margin-bottom: 20px; }
+  .problem-h2 { font-size: clamp(28px, 4vw, 48px); font-weight: 700; color: var(--black); margin-bottom: 16px; line-height: 1.2; }
+  .problem-h2 .red { color: #E02B2B; }
+  .problem-desc { font-size: clamp(15px, 1.8vw, 18px); color: var(--gray-text); max-width: 620px; margin: 0 auto 56px; }
+  .pain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto; }
+  .pain-card {
+    background: var(--white); border-radius: var(--radius); padding: 28px 24px;
+    text-align: right; border: 1px solid var(--gray-mid);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .pain-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); }
+  .pain-icon { font-size: 28px; margin-bottom: 14px; }
+  .pain-card h3 { font-size: 16px; font-weight: 600; color: var(--black); margin-bottom: 8px; }
+  .pain-card p { font-size: 14px; color: var(--gray-text); line-height: 1.6; }
+
+  /* ─── SERVICES ─── */
+  #services {
+    background: var(--white);
+    padding: clamp(80px, 10vw, 130px) clamp(20px, 5vw, 80px);
+  }
+  .section-header { text-align: center; margin-bottom: 64px; }
+  .section-label { font-size: 12px; font-weight: 600; letter-spacing: 2px; color: var(--accent-main); text-transform: uppercase; margin-bottom: 16px; display: block; }
+  .section-h2 { font-size: clamp(28px, 4vw, 46px); font-weight: 700; color: var(--black); line-height: 1.2; }
+  .section-desc { font-size: clamp(15px, 1.8vw, 18px); color: var(--gray-text); margin-top: 16px; }
+
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; }
+  .service-card {
+    border-radius: 20px; padding: 40px 32px;
+    position: relative; overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: default;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.12); }
+  
+  /* SERVICE CARD STYLES */
+  .service-card.dark { background: var(--black); color: #fff; }
+  .service-card.grad { background: var(--gradient-primary); color: #fff; }
+  .service-card.light { background: var(--gray-light); color: var(--black); border: 1px solid var(--gray-mid); }
+  
+  .service-icon { font-size: 36px; margin-bottom: 24px; display: block; }
+  .service-card h3 { font-size: 22px; font-weight: 700; margin-bottom: 12px; line-height: 1.3; }
+  .service-card p { font-size: 15px; line-height: 1.7; opacity: 0.78; margin-bottom: 28px; }
+  .service-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 12px; font-weight: 500; padding: 5px 14px; border-radius: 100px;
+    background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.85);
+  }
+  .tag.dark-tag { background: rgba(0,0,0,0.07); color: rgba(0,0,0,0.6); }
+  .service-card .card-badge {
+    position: absolute; top: 20px; left: 20px;
+    background: var(--cta); color: var(--black);
+    font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 100px;
+  }
+
+  /* ─── PORTFOLIO ─── */
+  #portfolio {
+    background: var(--black);
+    padding: clamp(80px, 10vw, 130px) clamp(20px, 5vw, 80px);
+  }
+  #portfolio .section-h2 { color: #fff; }
+  #portfolio .section-desc { color: rgba(255,255,255,0.5); }
+  #portfolio .section-label { color: #A78BFA; }
+
+  .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; }
+  .portfolio-card {
+    border-radius: 20px; overflow: hidden;
+    background: #161616; border: 1px solid rgba(255,255,255,0.07);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+  .portfolio-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(108,61,224,0.2); }
+  .portfolio-thumb {
+    height: 200px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px;
+  }
+  .portfolio-thumb.t1 { background: linear-gradient(135deg, #1A0940, #6C3DE0); }
+  .portfolio-thumb.t2 { background: linear-gradient(135deg, #0F1A14, #4B5563); }
+  .portfolio-thumb.t3 { background: linear-gradient(135deg, #1A1410, #5A4A3A); }
+  .portfolio-thumb.t4 { background: linear-gradient(135deg, #0D1A2A, #3A4A5A); }
+  .portfolio-thumb.t5 { background: linear-gradient(135deg, #1A0A14, #4A3A4A); }
+  .portfolio-thumb.t6 { background: linear-gradient(135deg, #0A1A1A, #3A4A4A); }
+  .portfolio-info { padding: 24px; }
+  .portfolio-type { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #A78BFA; margin-bottom: 10px; }
+  .portfolio-info h3 { font-size: 18px; font-weight: 600; color: #fff; margin-bottom: 8px; line-height: 1.3; }
+  .portfolio-info p { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.6; margin-bottom: 18px; }
+  .portfolio-result {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(108,61,224,0.15); border: 1px solid rgba(108,61,224,0.25);
+    color: #C4A8FF; font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: 100px;
+  }
+  .portfolio-result::before { content: '↑'; font-weight: 700; color: #A78BFA; }
+
+  /* ─── RESULTS / PROOF ─── */
+  #results {
+    background: var(--gray-light);
+    padding: clamp(80px, 10vw, 130px) clamp(20px, 5vw, 80px);
+  }
+  .results-inner { max-width: 1100px; margin: 0 auto; }
+  .results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .results-text h2 { font-size: clamp(28px, 4vw, 46px); font-weight: 700; line-height: 1.2; margin-bottom: 20px; }
+  .results-text h2 span { background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .results-text p { font-size: 16px; color: var(--gray-text); line-height: 1.8; margin-bottom: 32px; }
+  .testimonials { display: flex; flex-direction: column; gap: 20px; }
+  .testimonial-card {
+    background: var(--white); border-radius: var(--radius); padding: 24px;
+    border: 1px solid var(--gray-mid); box-shadow: var(--shadow-card);
+  }
+  .testi-text { font-size: 15px; line-height: 1.7; color: var(--black); margin-bottom: 16px; }
+  .testi-text::before { content: '"'; font-size: 28px; color: var(--accent-main); line-height: 0; vertical-align: -12px; margin-left: 4px; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .av1 { background: var(--gradient-primary); }
+  .av2 { background: linear-gradient(135deg, #6C3DE0, #8B5CF6); }
+  .av3 { background: linear-gradient(135deg, #8B5CF6, #6C3DE0); }
+  .testi-name { font-size: 14px; font-weight: 600; color: var(--black); }
+  .testi-role { font-size: 12px; color: var(--gray-text); }
+  .big-numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .big-num-card {
+    background: var(--white); border-radius: var(--radius); padding: 28px 24px;
+    text-align: center; border: 1px solid var(--gray-mid);
+  }
+  .big-num { font-size: clamp(32px, 4vw, 48px); font-weight: 700; line-height: 1; }
+  .big-num.blue { background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .big-num-label { font-size: 13px; color: var(--gray-text); margin-top: 8px; line-height: 1.4; }
+
+  /* ─── BLOG ─── */
+  #blog {
+    background: var(--white);
+    padding: clamp(80px, 10vw, 130px) clamp(20px, 5vw, 80px);
+  }
+  .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; max-width: 1100px; margin: 0 auto; }
+  .blog-card {
+    border-radius: 20px; overflow: hidden;
+    border: 1px solid var(--gray-mid);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    background: var(--white);
+  }
+  .blog-card:hover { transform: translateY(-5px); box-shadow: 0 16px 48px rgba(0,0,0,0.09); }
+  .blog-thumb {
+    height: 180px; display: flex; align-items: center; justify-content: center;
+    font-size: 44px; position: relative; overflow: hidden;
+  }
+  .blog-thumb.b1 { background: linear-gradient(135deg, #EEF2FF, #E9D5FF); }
+  .blog-thumb.b2 { background: linear-gradient(135deg, #F3E8FF, #E9D5FF); }
+  .blog-thumb.b3 { background: linear-gradient(135deg, #F5F3FF, #EDE9FE); }
+  .blog-thumb.b4 { background: linear-gradient(135deg, #FAF5FF, #F3E8FF); }
+  .blog-body { padding: 24px; }
+  .blog-cat {
+    display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; padding: 4px 12px; border-radius: 100px;
+    background: rgba(108,61,224,0.09); color: var(--accent-main); margin-bottom: 14px;
+  }
+  .blog-body h3 { font-size: 18px; font-weight: 600; color: var(--black); margin-bottom: 10px; line-height: 1.4; }
+  .blog-body p { font-size: 14px; color: var(--gray-text); line-height: 1.7; margin-bottom: 20px; }
+  .blog-footer { display: flex; align-items: center; justify-content: space-between; }
+  .blog-date { font-size: 12px; color: var(--gray-text); }
+  .blog-read {
+    font-size: 13px; font-weight: 600; color: var(--accent-main);
+    text-decoration: none; display: flex; align-items: center; gap: 6px;
+  }
+  .blog-read:hover { text-decoration: underline; }
+  .blog-more { text-align: center; margin-top: 48px; }
+
+  /* ─── CTA SECTION ─── */
+  #cta {
+    background: var(--black);
+    padding: clamp(80px, 12vw, 160px) clamp(20px, 5vw, 80px);
+    text-align: center; position: relative; overflow: hidden;
+  }
+  #cta .hero-glow-1 { width: 500px; height: 500px; opacity: 0.2; top: 50%; right: 0; transform: translateY(-50%); }
+  #cta .hero-glow-2 { width: 500px; height: 500px; opacity: 0.15; top: 50%; left: 0; transform: translateY(-50%); }
+  .cta-inner { position: relative; max-width: 700px; margin: 0 auto; }
+  .cta-inner h2 { font-size: clamp(30px, 5vw, 56px); font-weight: 700; color: #fff; line-height: 1.15; margin-bottom: 20px; }
+  .cta-inner h2 span { background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .cta-inner p { font-size: clamp(15px, 2vw, 18px); color: rgba(255,255,255,0.5); margin-bottom: 48px; line-height: 1.7; }
+  .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-wa {
+    background: var(--cta); color: var(--black); font-weight: 700;
+    padding: 18px 40px; border-radius: 100px; font-size: 17px;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 12px;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 0 0 0 rgba(245,196,0,0);
+  }
+  .btn-wa:hover { background: var(--cta-hover); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(245,196,0,0.3); }
+  .wa-icon { width: 22px; height: 22px; fill: currentColor; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #080808; color: rgba(255,255,255,0.4);
+    padding: 40px clamp(20px, 5vw, 80px);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: gap;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    gap: 20px; flex-wrap: wrap;
+  }
+  footer .foot-logo { font-size: 16px; font-weight: 700; color: #fff; text-decoration: none; }
+  footer .foot-logo span { background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  footer p { font-size: 13px; }
+  .foot-links { display: flex; gap: 24px; }
+  .foot-links a { font-size: 13px; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+  .foot-links a:hover { color: #fff; }
+
+  /* ─── STICKY WA BUTTON ─── */
+  .sticky-wa {
+    position: fixed; bottom: 28px; left: 28px; z-index: 999;
+    width: 58px; height: 58px; border-radius: 50%;
+    background: var(--wa-green); display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 24px rgba(37,211,102,0.45);
+    text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+    animation: bounceIn 0.6s 1s both;
+  }
+  .sticky-wa:hover { transform: scale(1.1); box-shadow: 0 8px 36px rgba(37,211,102,0.55); }
+  @keyframes bounceIn { from{opacity:0;transform:scale(0.6)} 80%{transform:scale(1.1)} to{opacity:1;transform:scale(1)} }
+  .sticky-wa svg { width: 30px; height: 30px; fill: #fff; }
+  .sticky-wa-label {
+    position: absolute; right: 70px; background: var(--black); color: #fff;
+    font-size: 13px; font-weight: 600; padding: 8px 16px; border-radius: 100px;
+    white-space: nowrap; opacity: 0; pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s; transform: translateX(8px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  }
+  .sticky-wa:hover .sticky-wa-label { opacity: 1; transform: translateX(0); }
+
+  /* ─── MOBILE MENU ─── */
+  .mobile-menu {
+    display: none; position: fixed; inset: 0; z-index: 99;
+    background: rgba(11,11,11,0.97); backdrop-filter: blur(20px);
+    flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { color: #fff; font-size: 22px; font-weight: 600; text-decoration: none; opacity: 0.85; transition: opacity 0.2s; }
+  .mobile-menu a:hover { opacity: 1; }
+  .mobile-close {
+    position: absolute; top: 20px; left: 20px;
+    background: none; border: none; color: #fff; font-size: 28px; cursor: pointer;
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .results-grid { grid-template-columns: 1fr; }
+    .big-numbers { grid-template-columns: 1fr 1fr; }
+    .hero-stats { gap: 24px; }
+    footer { flex-direction: column; text-align: center; }
+    .foot-links { justify-content: center; }
+  }
+  @media (max-width: 480px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .blog-grid { grid-template-columns: 1fr; }
+    .big-numbers { grid-template-columns: 1fr; }
+    .hero-stats { flex-direction: column; gap: 28px; border-top: none; padding-top: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">محمد <span>العربي</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">الخدمات</a></li>
+    <li><a href="#portfolio">الأعمال</a></li>
+    <li><a href="#results">النتائج</a></li>
+    <li><a href="#blog">المدونة</a></li>
+  </ul>
+  <a href="https://wa.me/966500000000" class="nav-cta" target="_blank">تواصل معي</a>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()">✕</button>
+  <a href="#services" onclick="toggleMenu()">الخدمات</a>
+  <a href="#portfolio" onclick="toggleMenu()">الأعمال</a>
+  <a href="#results" onclick="toggleMenu()">النتائج</a>
+  <a href="#blog" onclick="toggleMenu()">المدونة</a>
+  <a href="https://wa.me/966500000000" onclick="toggleMenu()" style="color:#F5C400">تواصل معي عبر واتساب</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow hero-glow-1"></div>
+  <div class="hero-glow hero-glow-2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">خبير تجارة إلكترونية وتسويق رقمي</div>
+    <h1 class="hero-h1">
+      متجرك موجود…<br>
+      <span class="highlight">لكنه مش يبيع؟</span>
+    </h1>
+    <p class="hero-sub">
+      أساعدك تحوّل متجرك الإلكتروني إلى ماكينة مبيعات حقيقية<br>
+      بإعلانات مدروسة، محتوى يقنع، وتجربة تشتري من أول زيارة
+    </p>
+    <div class="hero-btns">
+      <a href="https://wa.me/966500000000" class="btn-primary" target="_blank">
+        🚀 ابدأ معي الآن
+      </a>
+      <a href="#portfolio" class="btn-secondary">
+        شوف أعمالي →
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num"><span>+50</span></div>
+        <div class="stat-label">متجر تم تطويره</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><span>3x</span></div>
+        <div class="stat-label">متوسط نمو المبيعات</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><span>+5</span></div>
+        <div class="stat-label">سنوات خبرة</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><span>٪92</span></div>
+        <div class="stat-label">عملاء راضون</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="problem-label">المشكلة الحقيقية</div>
+  <h2 class="problem-h2">99% من المتاجر تخسر<br><span class="red">لأسباب يمكن حلّها</span></h2>
+  <p class="problem-desc">مو المنتج هو المشكلة… التسويق الغلط هو اللي يقتل المتجر</p>
+  <div class="pain-grid reveal">
+    <div class="pain-card">
+      <div class="pain-icon">😤</div>
+      <h3>إعلانات بدون نتيجة</h3>
+      <p>تصرف على سناب وتيك توك وما ترى عوداً… الإعلان الغلط يحرق ميزانيتك بدون رجعة</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">🛒</div>
+      <h3>زوار بدون مشترين</h3>
+      <p>الناس تدخل متجرك وتطلع بدون شراء. المشكلة مو في المنتج، في تجربة المتجر والإقناع</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">📉</div>
+      <h3>تشتغل رمضان فقط</h3>
+      <p>تشتغل رمضان وصيف وتوقف. المتجر الناجح يبيع طول السنة بخطة محتوى واضحة</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">🤷</div>
+      <h3>مو عارف وين المشكلة</h3>
+      <p>تشوف الأرقام وما تعرف تفسرها. بدون بيانات واضحة، قراراتك مجرد تخمين</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header reveal">
+    <span class="section-label">خدماتي</span>
+    <h2 class="section-h2">كل ما تحتاجه لتنمو<br>جاهز عندي</h2>
+    <p class="section-desc">من الإعلان للمتجر للمحتوى — أشتغل معك لا عليك</p>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card grad">
+      <div class="card-badge">الأكثر طلبًا</div>
+      <span class="service-icon">🎯</span>
+      <h3>إعلانات سناب وتيك توك</h3>
+      <p>حملات إعلانية محسوبة تستهدف العميل الصح في الوقت الصح. ROAS يبدأ من 3x مضمون.</p>
+      <div class="service-tags">
+        <span class="tag">Snapchat Ads</span>
+        <span class="tag">TikTok Ads</span>
+        <span class="tag">Meta Ads</span>
+      </div>
+    </div>
+    <div class="service-card dark">
+      <span class="service-icon">🏪</span>
+      <h3>إعداد وتحسين متجر سلة</h3>
+      <p>بناء متجر يبيع من أول زيارة — تصميم يقنع، تجربة سلسة، صفحات منتجات تحوّل.</p>
+      <div class="service-tags">
+        <span class="tag">Salla</span>
+        <span class="tag">UX</span>
+        <span class="tag">CRO</span>
+      </div>
+    </div>
+    <div class="service-card light">
+      <span class="service-icon">📱</span>
+      <h3>استراتيجية المحتوى</h3>
+      <p>خطة محتوى شهرية كاملة — ريلز، ستوري، صور منتجات، وكل محتوى يدفع للشراء.</p>
+      <div class="service-tags">
+        <span class="tag dark-tag">Content Calendar</span>
+        <span class="tag dark-tag">Reels</span>
+        <span class="tag dark-tag">Stories</span>
+      </div>
+    </div>
+    <div class="service-card dark">
+      <span class="service-icon">📊</span>
+      <h3>تحليل البيانات والنمو</h3>
+      <p>قراءة أرقامك وتحويلها لقرارات تجارية واضحة. تعرف وين تنفق وين توقف.</p>
+      <div class="service-tags">
+        <span class="tag">Analytics</span>
+        <span class="tag">Reporting</span>
+        <span class="tag">KPIs</span>
+      </div>
+    </div>
+    <div class="service-card grad">
+      <span class="service-icon">✉️</span>
+      <h3>أتمتة التسويق</h3>
+      <p>ردود تلقائية، حملات إيميل، ومتابعة العملاء بدون ما تتدخل يدويًا كل مرة.</p>
+      <div class="service-tags">
+        <span class="tag">ManyChat</span>
+        <span class="tag">Email Flows</span>
+        <span class="tag">WhatsApp API</span>
+      </div>
+    </div>
+    <div class="service-card light">
+      <span class="service-icon">🧑‍🏫</span>
+      <h3>استشارة ١:١</h3>
+      <p>جلسة مكثفة ساعة كاملة نشوف فيها متجرك ونرسم خطة واضحة للخطوات القادمة.</p>
+      <div class="service-tags">
+        <span class="tag dark-tag">١ ساعة مكثفة</span>
+        <span class="tag dark-tag">خطة تنفيذية</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-header reveal">
+    <span class="section-label">الأعمال</span>
+    <h2 class="section-h2">نتائج حقيقية<br>لعملاء حقيقيين</h2>
+    <p class="section-desc">مو كلام تنظيري — أرقام وأعمال يمكن تشوفها</p>
+  </div>
+  <div class="portfolio-grid reveal">
+    <div class="portfolio-card">
+      <div class="portfolio-thumb t1">🛍️</div>
+      <div class="portfolio-info">
+        <div class="portfolio-type">سلة | تجارة إلكترونية</div>
+        <h3>متجر عباءات الفاخرة</h3>
+        <p>إعادة بناء المتجر كاملًا + حملة سناب ستوري بعيّنة دقيقة</p>
+        <span class="portfolio-result">مبيعات نمت 280% في 3 أشهر</span>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="portfolio-thumb t2">🥗</div>
+      <div class="portfolio-info">
+        <div class="portfolio-type">TikTok Ads | أغذية</div>
+        <h3>متجر أكل صحي - الرياض</h3>
+        <p>محتوى تيك توك عضوي + إعلان محول وصل ROAS 4.2x</p>
+        <span class="portfolio-result">4.2x عائد على الإنفاق</span>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="portfolio-thumb t3">☕</div>
+      <div class="portfolio-info">
+        <div class="portfolio-type">استراتيجية محتوى | قهوة</div>
+        <h3>براند قهوة مليحة</h3>
+        <p>خطة محتوى 3 أشهر + هوية بصرية + إنستقرام من 0</p>
+        <span class="portfolio-result">+12,000 متابع عضوي</span>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="portfolio-thumb t4">🏠</div>
+      <div class="portfolio-info">
+        <div class="portfolio-type">Meta Ads | ديكور</div>
+        <h3>متجر ديكور منزلي</h3>
+        <p>تصميم صفحات منتجات + إعلانات ميتا مقسومة بالتجربة A/B</p>
+        <span class="portfolio-result">تكلفة اكتساب انخفضت 60%</span>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="portfolio-thumb t5">💄</div>
+      <div class="portfolio-info">
+        <div class="portfolio-type">Salla | عناية وجمال</div>
+        <h3>متجر منتجات عناية</h3>
+        <p>صفحات منتج محسّنة + سناب ستوري + بريد إلكتروني تلقائي</p>
+        <span class="portfolio-result">معدل تحويل من 1% → 3.8%</span>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="portfolio-thumb t6">👟</div>
+      <div class="portfolio-info">
+        <div class="portfolio-type">TikTok + Snap | أزياء</div>
+        <h3>براند أزياء رجالي</h3>
+        <p>لانش كامل على سناب وتيك توك مع محتوى UGC</p>
+        <span class="portfolio-result">200k+ مشاهدة في أسبوع</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS / PROOF -->
+<section id="results">
+  <div class="results-inner">
+    <div class="results-grid reveal">
+      <div class="results-text">
+        <h2>أرقام تتكلم<br><span>بدال الكلام</span></h2>
+        <p>كل مشروع اشتغلت عليه بدأت بفهم المشكلة الحقيقية، مو فقط تنفيذ مهمة. النتائج تجي لأن الاستراتيجية كانت صح من البداية.</p>
+        <div class="big-numbers">
+          <div class="big-num-card">
+            <div class="big-num blue">+50</div>
+            <div class="big-num-label">مشروع تجارة إلكترونية ناجح</div>
+          </div>
+          <div class="big-num-card">
+            <div class="big-num blue">3.5x</div>
+            <div class="big-num-label">متوسط ROAS على الإعلانات</div>
+          </div>
+          <div class="big-num-card">
+            <div class="big-num blue">٪60</div>
+            <div class="big-num-label">متوسط تخفيض تكلفة الاكتساب</div>
+          </div>
+          <div class="big-num-card">
+            <div class="big-num blue">٪92</div>
+            <div class="big-num-label">نسبة رضا العملاء</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonials">
+        <div class="testimonial-card">
+          <p class="testi-text">محمد غيّر طريقة تفكيرنا في التسويق كليًا. الإعلانات بدأت تشتغل وصرنا نعرف وين نصرف ووين نوقف.</p>
+          <div class="testi-author">
+            <div class="testi-avatar av1">👩</div>
+            <div>
+              <div class="testi-name">سارة الأحمدي</div>
+              <div class="testi-role">صاحبة متجر عباءات — الرياض</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testi-text">شغل احترافي ونتائج ملموسة. كنا نحرق على الإعلانات بدون فايدة، الحين صار عندنا نظام واضح.</p>
+          <div class="testi-author">
+            <div class="testi-avatar av2">👨</div>
+            <div>
+              <div class="testi-name">فهد الشمري</div>
+              <div class="testi-role">مدير متجر أغذية صحية — جدة</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testi-text">الاستشارة وحدها أوفّت خسائر كثيرة. شرح واضح، خطة عملية، وأسلوب مباشر يحترم وقتك.</p>
+          <div class="testi-author">
+            <div class="testi-avatar av3">👩</div>
+            <div>
+              <div class="testi-name">منال القحطاني</div>
+              <div class="testi-role">صاحبة براند عناية — الدمام</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="section-header reveal">
+    <span class="section-label">المدونة</span>
+    <h2 class="section-h2">معرفة مجانية<br>تساعدك تنمو</h2>
+    <p class="section-desc">مقالات عملية من السوق السعودي — بدون تنظير</p>
+  </div>
+  <div class="blog-grid reveal">
+    <div class="blog-card">
+      <div class="blog-thumb b1">🎯</div>
+      <div class="blog-body">
+        <span class="blog-cat">إعلانات</span>
+        <h3>لماذا إعلاناتك على سناب لا تحقق نتائج؟</h3>
+        <p>الأخطاء الـ7 الشائعة في إعلانات سناب شات للمتاجر السعودية — وكيف تتجنبها</p>
+        <div class="blog-footer">
+          <span class="blog-date">١ أبريل ٢٠٢٥</span>
+          <a href="#" class="blog-read">اقرأ المقال ←</a>
+        </div>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-thumb b2">📦</div>
+      <div class="blog-body">
+        <span class="blog-cat">سلة</span>
+        <h3>كيف تصمم صفحة منتج تبيع في أول 30 ثانية</h3>
+        <p>دليل عملي لصفحة المنتج في متجر سلة — من العنوان للصورة للـ CTA</p>
+        <div class="blog-footer">
+          <span class="blog-date">١٥ مارس ٢٠٢٥</span>
+          <a href="#" class="blog-read">اقرأ المقال ←</a>
+        </div>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-thumb b3">💰</div>
+      <div class="blog-body">
+        <span class="blog-cat">تسويق</span>
+        <h3>ROAS مو كل شيء — الرقم الحقيقي اللي يهم</h3>
+        <p>كيف تقرأ أرقام حملاتك صح وتعرف إذا كنت تكسب فعلًا أو تخسر</p>
+        <div class="blog-footer">
+          <span class="blog-date">٢ مارس ٢٠٢٥</span>
+          <a href="#" class="blog-read">اقرأ المقال ←</a>
+        </div>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-thumb b4">📲</div>
+      <div class="blog-body">
+        <span class="blog-cat">محتوى</span>
+        <h3>خطة محتوى ٣٠ يوم لمتجرك — جاهزة للتطبيق</h3>
+        <p>قالب جاهز لخطة محتوى شهرية كاملة مصممة خصيصًا للمتاجر السعودية</p>
+        <div class="blog-footer">
+          <span class="blog-date">١٨ فبراير ٢٠٢٥</span>
+          <a href="#" class="blog-read">اقرأ المقال ←</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="blog-more reveal">
+    <a href="#" class="btn-secondary" style="display:inline-flex;background:#f7f7f7;color:#0B0B0B;border:1px solid #e5e5e5;">
+      شوف كل المقالات →
+    </a>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="hero-glow hero-glow-1"></div>
+  <div class="hero-glow hero-glow-2"></div>
+  <div class="cta-inner reveal">
+    <h2>جاهز تحوّل<br><span>متجرك لماكينة مبيعات؟</span></h2>
+    <p>تكلم معي مباشرة عبر واتساب — نشوف وضع متجرك ونرسم الخطوة القادمة مع بعض</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/966500000000" class="btn-wa" target="_blank">
+        <svg class="wa-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        ابدأ المحادثة الآن
+      </a>
+    </div>
+    <p style="margin-top:24px;font-size:13px;color:rgba(255,255,255,0.25);">رد خلال أقل من ساعة في أوقات العمل</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="foot-logo">محمد <span>العربي</span></a>
+  <p>© 2025 جميع الحقوق محفوظة</p>
+  <div class="foot-links">
+    <a href="#services">الخدمات</a>
+    <a href="#portfolio">الأعمال</a>
+    <a href="#blog">المدونة</a>
+    <a href="https://wa.me/966500000000" target="_blank">واتساب</a>
+  </div>
+</footer>
+
+<!-- STICKY WA -->
+<a href="https://wa.me/966500000000" class="sticky-wa" target="_blank" aria-label="تواصل عبر واتساب">
+  <span class="sticky-wa-label">تكلم معي الآن 👋</span>
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  // Hamburger toggle
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Smooth nav active state
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 20) nav.style.borderBottomColor = 'rgba(255,255,255,0.08)';
+    else nav.style.borderBottomColor = 'rgba(255,255,255,0.06)';
+  });
+
+  // Close mobile menu on outside click
+  document.getElementById('mobileMenu').addEventListener('click', (e) => {
+    if (e.target === document.getElementById('mobileMenu')) toggleMenu();
+  });
+</script>
+</body>
+</html>
